@@ -1,6 +1,7 @@
 @use "reset";
 @use "variables" as *;
 @use "highlights";
+@use "sidebar";
 
 /**************/
 /* BASE RULES */
@@ -14,20 +15,6 @@ body {
   font-family: $base-font;
   color: $base-color;
   line-height: 1.7em;
-}
-
-.container {
-  max-width: 72%;
-  padding: 0 20px;
-  width: 72%;
-}
-
-@media screen and (max-width: 1200px) {
-  .container {
-    max-width: 100%;
-    padding: 0 20px;
-    width: 100%;
-  }
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -313,126 +300,21 @@ img {
 /* LAYOUT / SECTIONS */
 /*********************/
 
-//
-// .sidebar
-//
-
-.wrapper-sidebar {
-    width: 24%;
-	-webkit-background-size: cover;
-	background-size: cover;
-	background-color: $background-color;
-	height: 100%;
-	top: 0;
-	left:0;
-	position: fixed;
-	z-index: 4;
-  border-right: 1px solid $divider-color;
-
-  @include mobile {
-    width: 100%;
-    height: auto;
-    padding-bottom: 24px;
-    position: relative;
-    border-bottom: 1px solid $divider-color;
-    border-right: 0;
-  }
-}
-
-.sidebar {
-  padding: 20px 0;
-
-  @include mobile {
-    text-align: center;
-  }
-}
-
-.site-info {
-  text-align:center;
-  margin: 100px auto 0;
-
-  @include mobile {
-    float: none;
-    display: block;
-    margin: 0 auto;
-  }
-
-  .site-avatar {
-    margin:0 auto;
-    display: block;
-    max-width: 200px;
-    max-height: 200px;
-
-    @include mobile {
-      max-width: 120px;
-      max-height: 120px;
-    }
-
-    img {
-      display: inline-block;
-      border-radius: 2px;
-    }
-  }
-}
-
-.site-name {
-  margin: 0 auto;
-  color: $base-color;
-  cursor: pointer;
-  font-family: $base-font;
-  font-weight: 700;
-  font-size: 28px;
-  letter-spacing: 1px;
-}
-
-.site-description {
-  margin: 15px auto;
-  color: $base-lighten-color;
-  font-size: 16px;
-
-  @include mobile {
-    margin: 10px auto;
-  }
-}
-
-.navlist{
-  text-align:center;
-}
-
-nav {
-  display: block;
-  margin-top: 23px; // @TODO: Vertically middle align
-  font-family: $base-font;
-  font-weight: 500;
-  font-size: 18px;
-
-  @include mobile {
-    margin-top: 9px;
-    font-size: 16px;
-  }
-
-  a {
-    margin: 0 10px;
-    text-align: right;
-    font-weight: 300;
-    letter-spacing: 1px;
-
-    @include mobile {
-      margin: 0 10px;
-      color: $link-color;
-    }
-  }
-}
-
-// content
-
+// The reading column stays centered as the navigation rail changes width.
 .wrapper-content {
-  float: right;
-  width: 75%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 0 clamp(1.25rem, 4vw, 4rem) 3rem;
+}
 
-  @include mobile {
-    float: none;
-    width: 100%;
+.container {
+  margin-inline: auto;
+  max-width: 55rem;
+}
+
+@media (min-width: 1201px) {
+  .toc + .wrapper-content {
+    padding-inline-end: calc(23vw + 2rem);
   }
 }
 
@@ -479,11 +361,19 @@ nav {
   border-bottom: none;
 }
 
+.post-list-page .wrapper-content {
+  padding-block-start: clamp(0.5rem, 2vw, 1.75rem);
+}
 
-.pinned .feather-anchor {
-  color: $base-lighten-color;
-  padding: 2px;
-  margin-right: 8px;
+.post-list-page .post h1 {
+  font-size: clamp(1.375rem, 2.25vw, 1.875rem);
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  margin-block-end: 0.5rem;
+}
+
+.post-list-page .post .meta {
+  margin-block-end: 0.75rem;
 }
 
 
@@ -536,6 +426,7 @@ nav {
 // TOC
 
 .toc {
+  box-sizing: border-box;
   width: 23%;
   height: 100%;
   right: 1%;
@@ -681,32 +572,6 @@ nav {
 }
 
 // Footer
-.wrapper-footer-desktop {
-  margin-top: 50px;
-  border-top: 1px solid $footer-border-color;
-  background-color: $footer-background-color;
-  position: absolute;
-  clear:both;
-  width:100%;
-  bottom:0;
-  
-  @include mobile {
-    display: none;
-  }
-
-}
-
-.wrapper-footer-mobile {
-  display: none;
-  
-  @include mobile {
-    display: block;
-    width: 100%;
-    border-top: 1px solid $footer-border-color;
-    background-color: $footer-background-color;
-  }
-}
-
 footer {
   padding: 20px 0;
   text-align: center;

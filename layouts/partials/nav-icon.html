@@ -1,0 +1,15 @@
+{{/* 与四个站点入口配对的导航图标。 */}}
+<svg aria-hidden="true" viewBox="0 0 24 24">
+  {{ if eq . "/" }}
+    <path d="M3 11.5 12 4l9 7.5M5.5 10v9a1 1 0 0 0 1 1H10v-5h4v5h3.5a1 1 0 0 0 1-1v-9"/>
+  {{ else if eq . "/about/" }}
+    <circle cx="12" cy="8" r="3"/>
+    <path d="M5.5 20v-1.5a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4V20"/>
+  {{ else if eq . "/archive/" }}
+    <rect x="3.5" y="4.5" width="17" height="4" rx="1"/>
+    <path d="M5 8.5v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-10m-9 4h4"/>
+  {{ else }}
+    <path d="M4 4h7l9 9a1.5 1.5 0 0 1 0 2l-5 5a1.5 1.5 0 0 1-2 0l-9-9V4Z"/>
+    <circle cx="8.5" cy="8.5" r="0.75"/>
+  {{ end }}
+</svg>

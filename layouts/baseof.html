@@ -1,26 +1,8 @@
 <!doctype html>
 <html lang="{{ site.Language.Locale }}">
   {{ partial "head.html" . }}
-  <body>
-    <div class="wrapper-sidebar">
-      <header class="sidebar clearfix">
-        <div class="site-info">
-          {{ with site.Params.avatar }}
-            <a href="{{ site.Home.RelPermalink }}" class="site-avatar"><img src="{{ . }}" alt=""></a>
-          {{ end }}
-          <h1 class="site-name"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></h1>
-          <p class="site-description">{{ site.Params.description }}</p>
-        </div>
-      </header>
-      <div class="navlist">
-        <nav aria-label="主导航">
-          {{ range site.Menus.main }}
-            <a href="{{ .URL | relURL }}">{{ .Name }}</a>
-          {{ end }}
-        </nav>
-      </div>
-      <div class="wrapper-footer-desktop">{{ partial "footer.html" . }}</div>
-    </div>
+  <body{{ if .IsHome }} class="post-list-page"{{ end }}>
+    {{ partial "sidebar.html" . }}
 
     {{ if and .Params.toc .Fragments.Headings }}
       <aside class="toc" aria-label="目录">{{ .TableOfContents }}</aside>

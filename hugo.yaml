@@ -45,7 +45,7 @@ params:
   description: 一个可以fork的博客
   avatar: https://img.zonheng.net/tech/main_logo.png-original
   favicon: https://img.zonheng.net/tech/favicon.png-original
-  footerText: Copyright (c) 2019-2023 Forked From GitHub Lofter
+  footerText: Copyright (c) 2019-2027 Forked From GitHub Lofter
   baiduAnalytics: a98aaed058da2d6b59d7c5fbb3128dcc
   googleSiteVerification: rQMWrkq2YsOM7YVxBH4J37ksg8z3y5yr4mPCjYGEU3Q
   # 评论按文章路径匹配原有 Discussions。
