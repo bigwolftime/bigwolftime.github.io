@@ -1,12 +1,12 @@
 ---
-layout: post
 title: 邦邦加固脱壳与静态分析实践
 date: 2026-12-15
-Author: bwt
+author: bwt
 categories: 笔记
 tags: [Android, 脱壳, 加固, Frida]
 comments: true
 toc: true
+draft: true
 ---
 
 记录一次针对邦邦加固（SecNeo DexHelper）的脱壳与代码分析过程。
@@ -19,14 +19,14 @@ toc: true
 
 ## 一、判断加固类型
 
-拿到一个 APK 后，先看 `classes.dex` 里有多少类。如果只能看到少量壳类，而业务类都不在明文 dex 里，基本可以确定做了 dex 整体加固。
+拿到一个 APK 后，先看 `classes.dex` 里有多少类。如果只能看到少量壳类，而业务类都不在明文 dex 里，基本可以确定做了 dex 加固。
 
 常见的加固特征：
 
 * classes.dex 只有少量类
 * Application 被替换成壳的入口类
 * appComponentFactory 被替换
-* lib/arm64-v8a/libDexHelper.so 存在
+* 存在 lib/arm64-v8a/libDexHelper.so
 * 业务代码在运行时由壳解密/解压后加载
 
 其中, 邦邦加固的典型结构是：
@@ -79,16 +79,16 @@ headerSize  uint16
 size        uint32
 ```
 
-Android 设备基本都是小端，所以文件开头是：
+Android 设备基本都是小端，按小端解释就是：
 
 ```shell
 03 00 08 00  <4 字节文件大小>
 ```
 
-按小端解释就是 type=0x0003、headerSize=0x0008；如果按大端读，会变成 0x0300 和 0x0008，对不上。
-后面依次是字符串池（0x0001）、资源映射（0x0180）、开始/结束命名空间（0x0100/0x0101）、开始/结束元素（0x0102/0x0103）等 chunk。
+如果按大端读，会变成 0x0300 和 0x0008，对不上, 后面依次是字符串池（0x0001）、资源映射（0x0180）、开始/结束命名空间（0x0100/0x0101）、开始/结束元素（0x0102/0x0103）等 chunk。
 
-字符串池里的字符串可能是 UTF-8 或 UTF-16 编码，具体看 flags；android:name 这类属性值就存在字符串池里，所以 strings 有时能看到类名，但看不到完整的元素和属性结构。
+字符串池里的字符串可能是 UTF-8 或 UTF-16 编码，具体可以看 flags；
+android:name 这类属性值就存在字符串池里，所以 strings 有时能看到类名，但看不到完整的元素和属性结构。
 
 AXML 常用的解码方式：
 
@@ -109,16 +109,16 @@ unzip -p app.apk AndroidManifest.xml | xxd -l 16
 用 REA 也可以直接拿解码后的 manifest：
 
 ```shell
+# 解码 manifest、metadata 和字符串资源
 rea decode-android-resources app.apk
 ```
 
 或者：
 
 ```shell
+# 返回解码后的 manifest 和组件信息
 rea inspect-android-package app.apk --detail complete
 ```
-
-decode-android-resources 会解码 manifest、metadata 和字符串资源；inspect-android-package 会返回解码后的 manifest 和组件信息。
 
 如果输出超过预算，可以用 --detail summary --evidence_output 保存完整证据，再用 inspect-analysis-view 分页读。
 
@@ -129,7 +129,7 @@ decode-android-resources 会解码 manifest、metadata 和字符串资源；insp
 
 ### 2.1 不要直接套模板偏移
 
-网上很多文章会给出 `payload_offset`、`payload_size`、`xor_key` 之类的固定值。这些值只对作者手里的样本有效，换一个版本就可能变。
+网上很多文章会给出 `payload_offset`、`payload_size`、`xor_key` 之类的固定值。这些值只对作者手里的样本有效，换一个版本就可能变化。
 
 正确做法是：
 
