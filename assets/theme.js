@@ -24,14 +24,22 @@
   systemTheme.addEventListener("change", applyTheme);
   window.addEventListener("pageshow", applyTheme);
 
-  // The selector is rendered in the page body after this early theme script.
+  // The controls are rendered after the initial theme has been applied.
   document.addEventListener("DOMContentLoaded", () => {
-    const selector = document.querySelector("#theme-preference");
-    selector.value = preference;
-    selector.hidden = false;
+    const control = document.querySelector(".theme-switch");
+    const options = control.querySelectorAll("input");
 
-    selector.addEventListener("change", () => {
-      preference = selector.value;
+    function syncOptions() {
+      options.forEach((option) => {
+        option.checked = option.value === preference;
+      });
+    }
+
+    syncOptions();
+    control.hidden = false;
+
+    control.addEventListener("change", (event) => {
+      preference = event.target.value;
       try {
         localStorage.setItem(preferenceKey, preference);
       } catch {
@@ -44,7 +52,7 @@
       if (event.key !== preferenceKey && event.key !== null) return;
       const saved = event.newValue;
       preference = saved === "light" || saved === "dark" ? saved : "system";
-      selector.value = preference;
+      syncOptions();
       applyTheme();
     });
   });
