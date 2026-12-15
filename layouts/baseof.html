@@ -6,7 +6,14 @@
 
     <main id="main" class="wrapper-content">
       <div class="container">
-        {{ partial "search.html" . }}
+        <div class="page-tools">
+          {{ partial "search.html" . }}
+          <select id="theme-preference" aria-label="颜色模式" hidden>
+            <option value="system">跟随系统</option>
+            <option value="light">固定白天</option>
+            <option value="dark">固定夜间</option>
+          </select>
+        </div>
         {{ block "main" . }}{{ end }}
       </div>
     </main>
