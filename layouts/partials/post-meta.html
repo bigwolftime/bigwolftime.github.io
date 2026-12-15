@@ -1,0 +1,11 @@
+<div class="meta">
+  {{ with .Params.author }}<span class="author">{{ . }}</span>{{ end }}
+  <time class="date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+  {{ with .Params.tags }}
+    <ul class="tag">
+      {{ range . }}
+        <li><a href="{{ "/tags/" | relURL }}#{{ . }}">{{ . }}</a></li>
+      {{ end }}
+    </ul>
+  {{ end }}
+</div>

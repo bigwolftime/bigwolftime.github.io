@@ -1,0 +1,6 @@
+<article class="post{{ if .Params.pinned }} pinned{{ end }}">
+  <h1>{{ if .Params.pinned }}<span title="置顶">📌</span>{{ end }}<a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+  {{ partial "post-meta.html" . }}
+  <div class="entry">{{ .Summary }}</div>
+  {{ if .Truncated }}<a class="read-more" href="{{ .RelPermalink }}">阅读全文 »</a>{{ end }}
+</article>

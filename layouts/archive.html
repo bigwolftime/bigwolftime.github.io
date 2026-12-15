@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <article class="page">
+    <h1>{{ .Title }}</h1>
+    {{ $posts := where site.RegularPages "Section" "posts" }}
+    {{ range $posts.GroupByDate "2006" }}
+      <h2>{{ .Key }}</h2>
+      <ul class="archive">
+        {{ range .Pages }}{{ partial "post-list-item.html" . }}{{ end }}
+      </ul>
+    {{ end }}
+  </article>
+{{ end }}

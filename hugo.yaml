@@ -1,0 +1,56 @@
+baseURL: https://bigwolftime.github.io/
+title: LOFFER
+locale: zh-CN
+defaultContentLanguage: zh-cn
+hasCJKLanguage: true
+enableEmoji: true
+disablePathToLower: true
+disableKinds: [section, taxonomy, term]
+pagination:
+  pagerSize: 8
+permalinks:
+  page:
+    posts: /:contentbasename/
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+    parser:
+      attribute:
+        block: true
+  highlight:
+    noClasses: false
+  tableOfContents:
+    startLevel: 2
+    endLevel: 6
+outputs:
+  home: [HTML, Atom, Search]
+mediaTypes:
+  application/atom+xml:
+    suffixes: [xml]
+outputFormats:
+  Atom:
+    mediaType: application/atom+xml
+    baseName: feed
+  Search:
+    mediaType: application/json
+    baseName: search
+menu:
+  main:
+    - {name: 首页, url: /, weight: 1}
+    - {name: 关于, url: /about/, weight: 2}
+    - {name: 归档, url: /archive/, weight: 3}
+    - {name: 标签, url: /tags/, weight: 4}
+params:
+  description: 一个可以fork的博客
+  avatar: https://img.zonheng.net/tech/main_logo.png-original
+  favicon: https://img.zonheng.net/tech/favicon.png-original
+  footerText: Copyright (c) 2019-2023 Forked From GitHub Lofter
+  baiduAnalytics: a98aaed058da2d6b59d7c5fbb3128dcc
+  googleSiteVerification: rQMWrkq2YsOM7YVxBH4J37ksg8z3y5yr4mPCjYGEU3Q
+  # 评论按文章路径匹配原有 Discussions。
+  giscus:
+    repo: bigwolftime/gitmentCommentsPlugin
+    repoID: MDEwOlJlcG9zaXRvcnkxNDI5ODM4OTk=
+    category: Announcements
+    categoryID: DIC_kwDOCIXC284DNf5H
