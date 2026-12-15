@@ -1,0 +1,12 @@
+<div class="site-search" role="search" aria-label="博客文章">
+  <div class="search-field">
+    <span class="search-icon" aria-hidden="true"></span>
+    <input id="search-input" type="search" aria-label="搜索文章" aria-controls="search-results"
+           autocomplete="off" placeholder="搜索文章标题或标签…" data-index="{{ "search.json" | relURL }}">
+    <button class="search-clear" type="button" hidden>清除</button>
+  </div>
+  <div class="search-panel" hidden>
+    <p class="search-status" role="status"></p>
+    <ul id="search-results" aria-label="搜索结果"></ul>
+  </div>
+</div>

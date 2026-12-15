@@ -13,11 +13,12 @@
   {{ with site.Params.googleSiteVerification }}<meta name="google-site-verification" content="{{ . }}">{{ end }}
   {{ with site.Params.favicon }}<link rel="icon" href="{{ . }}">{{ end }}
   <link rel="alternate" type="application/atom+xml" title="{{ site.Title }}" href="{{ "feed.xml" | relURL }}">
-  {{ $style := resources.Get "style.scss" | css.Sass (dict "targetPath" "style.css") }}
+  {{ $style := resources.Get "style.scss" | css.Sass (dict "targetPath" "style.css") | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
   {{ partial "fonts.html" . }}
   <script src="{{ "script/sidebar.js" | relURL }}" defer></script>
-  <script src="{{ "script/search.js" | relURL }}" defer></script>
+  {{ $search := resources.Get "search.js" | fingerprint }}
+  <script src="{{ $search.RelPermalink }}" defer></script>
 
   {{ if eq .Section "posts" }}
     <script type="text/x-mathjax-config">
