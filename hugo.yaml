@@ -48,16 +48,9 @@ params:
   footerText: Copyright (c) 2019-2027 Forked From GitHub Lofter
   baiduAnalytics: a98aaed058da2d6b59d7c5fbb3128dcc
   googleSiteVerification: rQMWrkq2YsOM7YVxBH4J37ksg8z3y5yr4mPCjYGEU3Q
-  # 评论按文章路径匹配原有 Discussions。
+  # 评论按文章路径匹配博客仓库中的 Discussions。
   giscus:
-    repo: bigwolftime/gitmentCommentsPlugin
-    repoID: MDEwOlJlcG9zaXRvcnkxNDI5ODM4OTk=
+    repo: bigwolftime/bigwolftime.github.io
+    repoID: MDEwOlJlcG9zaXRvcnkyNzM3MDI2NzU=
     category: Announcements
-    categoryID: DIC_kwDOCIXC284DNf5H
-    # During the migration, only this article reads from the blog repository.
-    routes:
-      /JVM_memory_model/:
-        repo: bigwolftime/bigwolftime.github.io
-        repoID: MDEwOlJlcG9zaXRvcnkyNzM3MDI2NzU=
-        category: Announcements
-        categoryID: DIC_kwDOEFBfE84DNg-9
+    categoryID: DIC_kwDOEFBfE84DNg-9
