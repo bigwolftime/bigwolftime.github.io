@@ -54,3 +54,10 @@ params:
     repoID: MDEwOlJlcG9zaXRvcnkxNDI5ODM4OTk=
     category: Announcements
     categoryID: DIC_kwDOCIXC284DNf5H
+    # During the migration, only this article reads from the blog repository.
+    routes:
+      /JVM_memory_model/:
+        repo: bigwolftime/bigwolftime.github.io
+        repoID: MDEwOlJlcG9zaXRvcnkyNzM3MDI2NzU=
+        category: Announcements
+        categoryID: DIC_kwDOEFBfE84DNg-9
