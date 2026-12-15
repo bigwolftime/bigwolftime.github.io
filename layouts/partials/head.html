@@ -1,0 +1,41 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ $description := or .Description (.Summary | plainify | htmlUnescape) site.Params.description }}
+  {{/* giscus 会把页面摘要写入评论请求地址。 */}}
+  {{ $description = $description | replaceRE "\\s+" " " | strings.TrimSpace | replaceRE "^(.{159}).{2,}$" "${1}…" }}
+  <title>{{ if not .IsHome }}{{ .Title }} – {{ end }}{{ site.Title }} – {{ site.Params.description }}</title>
+  <meta name="description" content="{{ $description }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="twitter:title" content="{{ .Title }}">
+  <meta name="author" content="{{ site.Title }}">
+  {{ with site.Params.googleSiteVerification }}<meta name="google-site-verification" content="{{ . }}">{{ end }}
+  {{ with site.Params.favicon }}<link rel="icon" href="{{ . }}">{{ end }}
+  <link rel="alternate" type="application/atom+xml" title="{{ site.Title }}" href="{{ "feed.xml" | relURL }}">
+  {{ $style := resources.Get "style.scss" | css.Sass (dict "targetPath" "style.css") }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  {{ partial "fonts.html" . }}
+  <script src="{{ "script/search.js" | relURL }}" defer></script>
+
+  {{ if eq .Section "posts" }}
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        tex2jax: {
+          skipTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+          inlineMath: [["$", "$"]]
+        }
+      });
+    </script>
+    <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
+    <script src="{{ "script/article-images.js" | relURL }}" defer></script>
+  {{ end }}
+
+  {{ if hugo.IsProduction }}
+    {{ with site.Params.baiduAnalytics }}
+      <script src="{{ printf "https://hm.baidu.com/hm.js?%s" . }}" async></script>
+    {{ end }}
+  {{ end }}
+</head>

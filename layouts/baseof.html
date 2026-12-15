@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+  {{ partial "head.html" . }}
+  <body>
+    <div class="wrapper-sidebar">
+      <header class="sidebar clearfix">
+        <div class="site-info">
+          {{ with site.Params.avatar }}
+            <a href="{{ site.Home.RelPermalink }}" class="site-avatar"><img src="{{ . }}" alt=""></a>
+          {{ end }}
+          <h1 class="site-name"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></h1>
+          <p class="site-description">{{ site.Params.description }}</p>
+        </div>
+      </header>
+      <div class="navlist">
+        <nav aria-label="主导航">
+          {{ range site.Menus.main }}
+            <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+          {{ end }}
+        </nav>
+      </div>
+      <div class="wrapper-footer-desktop">{{ partial "footer.html" . }}</div>
+    </div>
+
+    {{ if and .Params.toc .Fragments.Headings }}
+      <aside class="toc" aria-label="目录">{{ .TableOfContents }}</aside>
+    {{ end }}
+
+    <main id="main" class="wrapper-content">
+      <div class="container">
+        {{ block "main" . }}{{ end }}
+        <div class="site-search">
+          <label for="search-input">搜索文章</label>
+          <input id="search-input" type="search" data-index="{{ "search.json" | relURL }}">
+          <ul id="search-results"></ul>
+        </div>
+      </div>
+    </main>
+
+    <div class="wrapper-footer-mobile">{{ partial "footer.html" . }}</div>
+  </body>
+</html>

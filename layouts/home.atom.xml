@@ -1,0 +1,25 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.Language.Locale }}">
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+  {{ $feedURL := (.OutputFormats.Get "Atom").Permalink }}
+  <id>{{ $feedURL }}</id>
+  <title>{{ site.Title }}</title>
+  <subtitle>{{ site.Params.description }}</subtitle>
+  <link rel="self" type="application/atom+xml" href="{{ $feedURL }}" />
+  <link rel="alternate" type="text/html" href="{{ site.Home.Permalink }}" />
+  <updated>{{ with index $posts 0 }}{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}{{ else }}{{ now.Format "2006-01-02T15:04:05Z07:00" }}{{ end }}</updated>
+  {{ range first 10 $posts }}
+    <entry>
+      {{/* 沿用旧 Atom 条目 ID，避免订阅器把旧文章当成新文章。 */}}
+      <id>{{ strings.TrimSuffix "/" .Permalink }}</id>
+      <title>{{ .Title }}</title>
+      <link rel="alternate" type="text/html" href="{{ .Permalink }}" />
+      <published>{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}</published>
+      <updated>{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}</updated>
+      <author><name>{{ or .Params.author site.Title }}</name></author>
+      {{ range .Params.tags }}<category term="{{ . }}" />{{ end }}
+      <summary type="html">{{ .Summary | html }}</summary>
+      <content type="html" xml:base="{{ .Permalink }}">{{ .Content | html }}</content>
+    </entry>
+  {{ end }}
+</feed>

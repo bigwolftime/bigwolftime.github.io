@@ -1,0 +1,51 @@
+name: Deploy Hugo to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Hugo and Dart Sass
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --output hugo.tar.gz \
+            https://github.com/gohugoio/hugo/releases/download/v0.172.3/hugo_0.172.3_linux-amd64.tar.gz
+          curl --fail --silent --show-error --location --retry 3 --output sass.tar.gz \
+            https://github.com/sass/dart-sass/releases/download/1.109.0/dart-sass-1.109.0-linux-x64.tar.gz
+          sha256sum --check <<'CHECKSUMS'
+          b05a8b1bb32e36b4e87e83b9f3ea26ccb1376c52385b9e9b919ddcf4832ad57f  hugo.tar.gz
+          0dfa237edc701f59aaaf2799a649ae7cf8f216b05b15fd52dc980fd2ab2910e8  sass.tar.gz
+          CHECKSUMS
+          tar -xzf hugo.tar.gz hugo
+          tar -xzf sass.tar.gz
+          echo "$PWD" >> "$GITHUB_PATH"
+          echo "$PWD/dart-sass" >> "$GITHUB_PATH"
+      - name: Build the site
+        run: hugo --minify --panicOnWarning
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

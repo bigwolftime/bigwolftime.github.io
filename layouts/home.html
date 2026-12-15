@@ -1,0 +1,29 @@
+{{ define "main" }}
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+  {{ $pinned := where $posts "Params.pinned" true }}
+  {{ $pager := .Paginate ($posts | complement $pinned) }}
+  <div class="posts">
+    {{ range $pinned }}{{ partial "post-preview.html" . }}{{ end }}
+    {{ range $pager.Pages }}{{ partial "post-preview.html" . }}{{ end }}
+  </div>
+  {{ if gt $pager.TotalPages 1 }}
+    <nav class="pagination" aria-label="文章列表分页">
+      {{ if $pager.HasPrev }}
+        <span class="prev"><a href="{{ $pager.Prev.URL }}">← 上一页</a></span>
+      {{ end }}
+      {{ if $pager.HasNext }}
+        <span class="next"><a href="{{ $pager.Next.URL }}">下一页 →</a></span>
+      {{ end }}
+    </nav>
+  {{ end }}
+  {{/* 旧版使用 /page2/ 这样的地址。 */}}
+  {{ if eq $pager.PageNumber 1 }}
+    {{ range after 1 $pager.Pagers }}
+      {{ $legacyPage := printf "page%d/index.html" .PageNumber }}
+      {{ $redirect := resources.FromString $legacyPage (partial "redirect.html" .URL) }}
+      {{ $redirect.Publish }}
+    {{ end }}
+    {{ $legacy404 := resources.FromString "404/index.html" (partial "redirect.html" ("/404.html" | relURL)) }}
+    {{ $legacy404.Publish }}
+  {{ end }}
+{{ end }}

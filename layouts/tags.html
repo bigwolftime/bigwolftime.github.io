@@ -1,0 +1,26 @@
+{{ define "main" }}
+  <article class="page">
+    <h1>{{ .Title }}</h1>
+    {{/* 使用原始标签名，保留 /tags/#Java 等链接。 */}}
+    {{ $postsByTag := newScratch }}
+    {{ range where site.RegularPages "Section" "posts" }}
+      {{ $post := . }}
+      {{ range .Params.tags }}
+        {{ $postsByTag.Add . (slice $post) }}
+      {{ end }}
+    {{ end }}
+    <div class="tags">
+      <ul class="label">
+        {{ range $tag, $posts := $postsByTag.Values }}
+          <li><a href="#{{ $tag }}">{{ $tag }} <span class="count">{{ len $posts }}</span></a></li>
+        {{ end }}
+      </ul>
+      {{ range $tag, $posts := $postsByTag.Values }}
+        <h2 id="{{ $tag }}">{{ $tag }}</h2>
+        <ul class="tag">
+          {{ range $posts }}{{ partial "post-list-item.html" . }}{{ end }}
+        </ul>
+      {{ end }}
+    </div>
+  </article>
+{{ end }}

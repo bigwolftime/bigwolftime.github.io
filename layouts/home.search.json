@@ -1,0 +1,5 @@
+{{- $entries := slice -}}
+{{- range where site.RegularPages "Section" "posts" -}}
+  {{- $entries = $entries | append (dict "title" .Title "url" .RelPermalink "tags" (delimit .Params.tags ", ") "category" .Params.category "date" (.Date.Format "2006-01-02")) -}}
+{{- end -}}
+{{- $entries | jsonify -}}
