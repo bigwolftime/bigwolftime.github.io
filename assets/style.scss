@@ -3,6 +3,7 @@
 @use "highlights";
 @use "sidebar";
 @use "search";
+@use "post-list";
 
 /**************/
 /* BASE RULES */
@@ -352,32 +353,6 @@ img {
   }
 }
 
-.posts > .post {
-  padding-bottom: 2em;
-  border-bottom: 1px solid $divider-color;
-}
-
-.posts > .post:last-child {
-  padding-bottom: 1em;
-  border-bottom: none;
-}
-
-.post-list-page .wrapper-content {
-  padding-block-start: clamp(0.5rem, 2vw, 1.75rem);
-}
-
-.post-list-page .post h1 {
-  font-size: clamp(1.375rem, 2.25vw, 1.875rem);
-  letter-spacing: -0.02em;
-  line-height: 1.4;
-  margin-block-end: 0.5rem;
-}
-
-.post-list-page .post .meta {
-  margin-block-end: 0.75rem;
-}
-
-
 .date {
   font-weight: 300;
   font-size: $small-font-size;
@@ -399,22 +374,6 @@ img {
   margin-right: 4px;
 }
 
-
-.post {
-
-  h1 {
-    margin-bottom: .1em;
-  }
-
-
-  .comments {
-    margin-top: 10px;
-  }
-
-  .read-more {
-    font-size: 15px;
-  }
-}
 
 .page {
 //  margin: 40px;
