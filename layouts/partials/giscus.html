@@ -1,4 +1,8 @@
 {{ $giscus := site.Params.giscus }}
+{{ $path := (urls.Parse .Permalink).Path }}
+{{ with $giscus.routes }}
+  {{ with index . $path }}{{ $giscus = . }}{{ end }}
+{{ end }}
 {{ if and $giscus.repo (ne .Params.comments false) }}
   {{/* 保留路径的大小写和末尾斜杠，使旧评论继续匹配。 */}}
   <div class="giscus" data-repo="{{ $giscus.repo }}"
@@ -6,7 +10,7 @@
           data-category="{{ $giscus.category }}"
           data-category-id="{{ $giscus.categoryID }}"
           data-mapping="specific"
-          data-term="{{ (urls.Parse .Permalink).Path }}"
+          data-term="{{ $path }}"
           data-strict="1"
           data-reactions-enabled="1"
           data-emit-metadata="0"
