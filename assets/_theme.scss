@@ -1,0 +1,40 @@
+@use "open-color" as *;
+
+// A shared palette for the page, its controls, code blocks and reading chrome.
+:root {
+  color-scheme: light;
+  --page-background: #fff;
+  --surface: #{$oc-gray-0};
+  --surface-muted: #{$oc-gray-1};
+  --text: #{$oc-gray-8};
+  --text-muted: #495057;
+  --border: #{$oc-gray-2};
+  --border-subtle: #{$oc-gray-1};
+  --link: #{$oc-teal-8};
+  --link-hover: #087f6b;
+  --link-surface: #{$oc-teal-0};
+  --selection: #{$oc-gray-3};
+  --inline-code: #{$oc-indigo-9};
+  --panel-shadow: rgb(33 37 41 / 10%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page-background: #141a1d;
+  --surface: #1b2327;
+  --surface-muted: #232d32;
+  --text: #e1e8ea;
+  --text-muted: #a9bac1;
+  --border: #39474e;
+  --border-subtle: #2d383e;
+  --link: #79dcc4;
+  --link-hover: #a6edda;
+  --link-surface: #203d38;
+  --selection: #2e5350;
+  --inline-code: #c5c8fa;
+  --panel-shadow: rgb(0 0 0 / 40%);
+}
+
+html {
+  background: var(--page-background);
+}

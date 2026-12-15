@@ -1,14 +1,13 @@
 @use "variables" as *;
-@use "open-color" as *;
 
 pre, code {
   font-family: $code-font;
 }
 
-code:not([data-lang]) {
+:not(pre) > code {
   font-size: 90%;
-  color: $oc-indigo-9;
-  background-color: $oc-gray-1;
+  color: var(--inline-code);
+  background-color: var(--surface-muted);
   padding: .1em .2em;
   border-radius: 3px;
 }
@@ -16,14 +15,14 @@ code:not([data-lang]) {
 pre.chroma {
   font-size: $small-font-size;
   padding: .45em .45em .45em .625em;
-  border: 1px solid $oc-gray-3;
+  border: 1px solid $footer-border-color;
   border-radius: 3px;
   margin: 1em 0;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-.chroma  { background: $oc-gray-0; }
+.chroma  { background: $background-color; }
 .chroma .c { color: #999988; font-style: italic } /* Comment */
 .chroma .err { color: #a61717; background-color: #e3d2d2 } /* Error */
 .chroma .k { font-weight: bold } /* Keyword */
@@ -83,3 +82,14 @@ pre.chroma {
 .chroma .vg { color: #008080 } /* Name.Variable.Global */
 .chroma .vi { color: #008080 } /* Name.Variable.Instance */
 .chroma .il { color: #009999 } /* Literal.Number.Integer.Long */
+
+// Chroma tokens use lighter colors over the night-mode code surface.
+[data-theme="dark"] .chroma {
+  :is(.c, .cm, .cp, .c1, .cs, .gh, .go, .gp, .gu, .nn, .bp, .w) { color: #a9bac1; }
+  :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow) { color: #d7adf0; }
+  :is(.s, .sb, .sc, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss) { color: #a9d892; }
+  :is(.m, .mf, .mh, .mi, .mo, .il, .na, .no, .nv, .vc, .vg, .vi) { color: #8ed7e9; }
+  :is(.nc, .nf, .nt) { color: #f2c08b; }
+  :is(.err, .gr, .gt, .ne, .gd, .gd .x) { color: #ffb9b9; background-color: #4a292e; }
+  :is(.gi, .gi .x) { color: #c8e9ab; background-color: #263d33; }
+}

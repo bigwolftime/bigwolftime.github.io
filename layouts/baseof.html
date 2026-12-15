@@ -1,12 +1,8 @@
 <!doctype html>
 <html lang="{{ site.Language.Locale }}">
   {{ partial "head.html" . }}
-  <body{{ if .IsHome }} class="post-list-page"{{ end }}>
+  <body{{ if .IsHome }} class="post-list-page"{{ else if and .IsPage (eq .Section "posts") }} class="article-detail-page"{{ end }}>
     {{ partial "sidebar.html" . }}
-
-    {{ if and .Params.toc .Fragments.Headings }}
-      <aside class="toc" aria-label="目录">{{ .TableOfContents }}</aside>
-    {{ end }}
 
     <main id="main" class="wrapper-content">
       <div class="container">
