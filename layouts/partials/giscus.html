@@ -1,8 +1,7 @@
 {{ $giscus := site.Params.giscus }}
 {{ if and $giscus.repo (ne .Params.comments false) }}
   {{/* 保留路径的大小写和末尾斜杠，使旧评论继续匹配。 */}}
-  <script src="https://giscus.app/client.js"
-          data-repo="{{ $giscus.repo }}"
+  <div class="giscus" data-repo="{{ $giscus.repo }}"
           data-repo-id="{{ $giscus.repoID }}"
           data-category="{{ $giscus.category }}"
           data-category-id="{{ $giscus.categoryID }}"
@@ -12,9 +11,6 @@
           data-reactions-enabled="1"
           data-emit-metadata="0"
           data-input-position="top"
-          data-theme="light"
           data-lang="zh-CN"
-          data-loading="lazy"
-          crossorigin="anonymous"
-          async></script>
+          data-loading="lazy"></div>
 {{ end }}

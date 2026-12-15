@@ -83,6 +83,8 @@ searchInput.addEventListener("input", (event) => {
   if (!event.isComposing) updateSearch();
 });
 searchInput.addEventListener("compositionend", updateSearch);
+searchInput.addEventListener("focus", reopenSearch);
+searchInput.addEventListener("click", reopenSearch);
 searchClear.addEventListener("click", clearSearch);
 search.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !event.isComposing && searchInput.value) {
@@ -90,5 +92,14 @@ search.addEventListener("keydown", (event) => {
     clearSearch();
   }
 });
+
+// Dismiss results while keeping the query available when the reader returns.
+document.addEventListener("click", (event) => {
+  if (!search.contains(event.target)) searchPanel.hidden = true;
+});
+
+function reopenSearch() {
+  if (searchPanel.hidden && searchInput.value.trim()) updateSearch();
+}
 
 window.addEventListener("pageshow", updateSearch);

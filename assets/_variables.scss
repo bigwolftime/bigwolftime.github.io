@@ -34,39 +34,34 @@ $code-font: 'Menlo', 'Courier New', 'Monaco', 'Spoqa Han Sans', monospace;
 $base-font-size: 16px;
 $small-font-size: 14px;
 
-// Colors
-$base-color: $oc-gray-8;
-$base-lighten-color: $oc-gray-6;
-$base-lightener-color: $oc-gray-4;
-
-$background-color: $oc-gray-0;
-$background-lighten-color: hsla(210, 17%, 98%, 0.42);
+// Theme-aware colors are assigned in _theme.scss.
+$page-color: var(--page-background);
+$base-color: var(--text);
+$base-lighten-color: var(--text-muted);
+$background-color: var(--surface);
 
 $text-color: $base-color;
-$link-color: $oc-teal-8;
-$link-lighten-color: $oc-teal-6;
-$link-bghv-color: $oc-teal-0;
-$divider-color: $oc-gray-1;
+$link-color: var(--link);
+$link-lighten-color: var(--link-hover);
+$link-bghv-color: var(--link-surface);
+$divider-color: var(--border-subtle);
 
-$error-color:$oc-red-8;
-
-$table-border-color: $oc-gray-2;
-$table-background-color: $oc-gray-1;
+$table-border-color: var(--border);
+$table-background-color: var(--surface-muted);
 
 $blockquote-color: $base-lighten-color;
-$blockquote-border-color: $oc-gray-3;
+$blockquote-border-color: var(--border);
 
-$footnote-link-border-color: $oc-gray-1;
-$footnote-link-background-over-color: $oc-gray-1;
+$footnote-link-border-color: $divider-color;
+$footnote-link-background-over-color: var(--surface-muted);
 
-// $selection-color: $oc-black;
-$selection-background-color: $oc-gray-3;
+$selection-background-color: var(--selection);
 
-$tag-index-label-background-color: $oc-gray-2;
-$tag-index-count-background-color: hsla(210, 7%, 56%, 0.102);
+$tag-index-label-background-color: var(--surface-muted);
+$tag-index-count-background-color: var(--page-background);
 
-$footer-border-color: $oc-gray-2;
-$footer-background-color: $oc-gray-0;
+$footer-border-color: var(--border);
+$footer-background-color: $background-color;
 
 // List
 $li-bottom-space: 0.4em;

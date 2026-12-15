@@ -1,17 +1,36 @@
 {{ define "main" }}
-  <article class="posts">
-    <h1>{{ .Title }}</h1>
-    {{ partial "post-meta.html" . }}
-    <span class="word_count">本文字数: {{ .WordCount }}</span>
-    <div class="entry">{{ .Content }}</div>
-    {{ partial "giscus.html" . }}
+  {{ $hasToc := and .Params.toc (strings.Contains .TableOfContents "<li>") }}
+  <article class="article-page{{ if $hasToc }} article-with-toc{{ end }}">
+    <header class="article-header">
+      <h1>{{ .Title }}</h1>
+      <div class="article-meta">
+        {{ with .Params.author }}<span>{{ . }}</span>{{ end }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <span>{{ .WordCount }} 字</span>
+      </div>
+      {{ partial "post-tags.html" . }}
+    </header>
+    {{ if $hasToc }}
+      <aside class="article-toc">
+        <details class="article-toc-details" open>
+          <summary>目录</summary>
+          {{ .TableOfContents }}
+        </details>
+      </aside>
+    {{ end }}
+    <div class="article-content">
+      <div class="entry">{{ .Content }}</div>
+      {{ partial "giscus.html" . }}
+      {{ if or .PrevInSection .NextInSection }}
+        <nav class="article-pagination" aria-label="相邻文章">
+          {{ with .PrevInSection }}
+            <a class="prev" href="{{ .RelPermalink }}" rel="prev"><span>← 上一篇</span>{{ .Title }}</a>
+          {{ end }}
+          {{ with .NextInSection }}
+            <a class="next" href="{{ .RelPermalink }}" rel="next"><span>下一篇 →</span>{{ .Title }}</a>
+          {{ end }}
+        </nav>
+      {{ end }}
+    </div>
   </article>
-  <nav class="pagination" aria-label="相邻文章">
-    {{ with .PrevInSection }}
-      <span class="prev"><a href="{{ .RelPermalink }}">← 上一篇</a></span>
-    {{ end }}
-    {{ with .NextInSection }}
-      <span class="next"><a href="{{ .RelPermalink }}">下一篇 →</a></span>
-    {{ end }}
-  </nav>
 {{ end }}
