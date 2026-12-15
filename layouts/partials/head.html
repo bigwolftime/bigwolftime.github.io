@@ -1,7 +1,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {{/* 在加载样式前确定主题，避免夜间打开页面时闪白。 */}}
+  {{/* 在加载样式前应用访客的颜色模式，避免闪白。 */}}
   <script>{{ (resources.Get "theme.js" | minify).Content | safeJS }}</script>
   {{ $description := or .Description (.Summary | plainify | htmlUnescape) site.Params.description }}
   {{/* giscus 会把页面摘要写入评论请求地址。 */}}
