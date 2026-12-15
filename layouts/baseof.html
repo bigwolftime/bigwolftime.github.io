@@ -10,12 +10,8 @@
 
     <main id="main" class="wrapper-content">
       <div class="container">
+        {{ partial "search.html" . }}
         {{ block "main" . }}{{ end }}
-        <div class="site-search">
-          <label for="search-input">搜索文章</label>
-          <input id="search-input" type="search" data-index="{{ "search.json" | relURL }}">
-          <ul id="search-results"></ul>
-        </div>
       </div>
     </main>
 
