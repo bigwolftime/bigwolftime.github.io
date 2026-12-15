@@ -16,6 +16,7 @@
   {{ $style := resources.Get "style.scss" | css.Sass (dict "targetPath" "style.css") }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
   {{ partial "fonts.html" . }}
+  <script src="{{ "script/sidebar.js" | relURL }}" defer></script>
   <script src="{{ "script/search.js" | relURL }}" defer></script>
 
   {{ if eq .Section "posts" }}

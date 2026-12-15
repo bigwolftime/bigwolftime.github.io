@@ -1,0 +1,27 @@
+{{/* 站点导航在桌面收起时保留可点击的图标。 */}}
+<aside class="wrapper-sidebar" aria-label="站点导航">
+  <div class="sidebar">
+    <a class="site-brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} 首页" title="{{ site.Title }}">
+      {{ with site.Params.avatar }}<img class="site-avatar" src="{{ . }}" alt="" width="36" height="36">{{ end }}
+      <span class="site-name">{{ site.Title }}</span>
+    </a>
+    <button class="sidebar-toggle" type="button" aria-controls="site-menu" aria-expanded="true"
+            aria-label="收起菜单" title="收起菜单" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14"/></svg>
+    </button>
+  </div>
+
+  <div id="site-menu" class="navlist">
+    <p class="site-description">{{ site.Params.description }}</p>
+    <nav class="site-nav" aria-label="主导航">
+      {{ range site.Menus.main }}
+        {{ $current := or (and (eq .URL "/") $.IsHome) (eq .URL $.RelPermalink) }}
+        <a href="{{ .URL | relURL }}" title="{{ .Name }}" aria-label="{{ .Name }}"{{ if $current }} aria-current="page"{{ end }}>
+          {{ partial "nav-icon.html" .URL }}
+          <span class="nav-label">{{ .Name }}</span>
+        </a>
+      {{ end }}
+    </nav>
+  </div>
+  <div class="wrapper-footer-desktop">{{ partial "footer.html" . }}</div>
+</aside>
