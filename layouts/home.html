@@ -2,17 +2,19 @@
   {{ $posts := where site.RegularPages "Section" "posts" }}
   {{ $pinned := where $posts "Params.pinned" true }}
   {{ $pager := .Paginate ($posts | complement $pinned) }}
-  <div class="posts">
+  <section class="post-list" aria-labelledby="post-list-title">
+    <h1 id="post-list-title">文章</h1>
     {{ range $pinned }}{{ partial "post-preview.html" . }}{{ end }}
     {{ range $pager.Pages }}{{ partial "post-preview.html" . }}{{ end }}
-  </div>
+  </section>
   {{ if gt $pager.TotalPages 1 }}
-    <nav class="pagination" aria-label="文章列表分页">
+    <nav class="post-list-pagination" aria-label="文章列表分页">
       {{ if $pager.HasPrev }}
-        <span class="prev"><a href="{{ $pager.Prev.URL }}">← 上一页</a></span>
+        <a class="prev" href="{{ $pager.Prev.URL }}" rel="prev">← 上一页</a>
       {{ end }}
+      <span class="page-number">第 {{ $pager.PageNumber }} 页，共 {{ $pager.TotalPages }} 页</span>
       {{ if $pager.HasNext }}
-        <span class="next"><a href="{{ $pager.Next.URL }}">下一页 →</a></span>
+        <a class="next" href="{{ $pager.Next.URL }}" rel="next">下一页 →</a>
       {{ end }}
     </nav>
   {{ end }}

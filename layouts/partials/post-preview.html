@@ -1,6 +1,18 @@
-<article class="post{{ if .Params.pinned }} pinned{{ end }}">
-  <h1>{{ if .Params.pinned }}<span title="置顶">📌</span>{{ end }}<a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
-  {{ partial "post-meta.html" . }}
-  <div class="entry">{{ .Summary }}</div>
-  {{ if .Truncated }}<a class="read-more" href="{{ .RelPermalink }}">阅读全文 »</a>{{ end }}
+{{/* 日期列在窄屏移到标题上方。 */}}
+<article class="post-preview">
+  <div class="post-preview-date">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    {{ with .Params.author }}<span>{{ . }}</span>{{ end }}
+  </div>
+  <div class="post-preview-content">
+    {{ if .Params.pinned }}<span class="post-preview-pinned">置顶</span>{{ end }}
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ with .Summary }}<div class="entry">{{ . }}</div>{{ end }}
+    {{ if or .Params.tags .Truncated }}
+      <div class="post-preview-footer">
+        {{ partial "post-tags.html" . }}
+        {{ if .Truncated }}<a class="read-more" href="{{ .RelPermalink }}" aria-label="阅读全文：{{ .Title }}">阅读全文 <span aria-hidden="true">→</span></a>{{ end }}
+      </div>
+    {{ end }}
+  </div>
 </article>

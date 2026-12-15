@@ -1,0 +1,8 @@
+{{/* 列表和文章详情共用文章的标签链接。 */}}
+{{ with .Params.tags }}
+  <ul class="tag" aria-label="文章标签">
+    {{ range . }}
+      <li><a href="{{ "/tags/" | relURL }}#{{ . }}">{{ . }}</a></li>
+    {{ end }}
+  </ul>
+{{ end }}
