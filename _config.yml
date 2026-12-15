@@ -77,12 +77,13 @@ footer-text: Copyright (c) 2019-2023 Forked From GitHub Lofter
 # 输入Disqus shortname，即可添加评论区，请查阅文档，设置自己的disqus站点，不要继续使用我的站点loffer
 # disqus: loffer #shortname
 
-# 输入Gitalk相关设定，即可添加评论区，具体请看教程
-gitalk:
-  clientID: f5cb8939fcfbeecb8970
-  clientSecret: eeef37ac000922c32f28de001075aec2f18cd474
-  repo: gitmentCommentsPlugin
-  owner: bigwolftime
+# giscus 评论仓库及其 GitHub Discussions 分类
+# 讨论标题使用文章路径，例如 /redis-pipeline/。
+giscus:
+  repo: bigwolftime/gitmentCommentsPlugin
+  repo_id: MDEwOlJlcG9zaXRvcnkxNDI5ODM4OTk=
+  category: Announcements
+  category_id: DIC_kwDOCIXC284DNf5H
 
 # 输入Google Analytics web tracking code
 google_analytics:

@@ -1,0 +1,19 @@
+{% if site.giscus.repo and page.comments != false %}
+  <!-- 用文章路径匹配讨论，修改文章标题时仍能显示原评论。 -->
+  <script src="https://giscus.app/client.js"
+          data-repo="{{ site.giscus.repo | escape }}"
+          data-repo-id="{{ site.giscus.repo_id | escape }}"
+          data-category="{{ site.giscus.category | escape }}"
+          data-category-id="{{ site.giscus.category_id | escape }}"
+          data-mapping="specific"
+          data-term="{{ page.url | escape }}"
+          data-strict="1"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="light"
+          data-lang="zh-CN"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async></script>
+{% endif %}

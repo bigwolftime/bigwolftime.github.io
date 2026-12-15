@@ -62,7 +62,7 @@ LOFFER只是容器，你的posts才是博客的核心。
 
 链接博客主的社交媒体。请在_config.yml中填写。
 
-支持Disqus和Gitalk两种评论区。请在_config.yml中设置。
+本站使用 giscus 评论，读者通过 GitHub 登录。评论存放在 `_config.yml` 指定的 Discussions 仓库中，每篇文章按路径匹配讨论。
 
 
 ## 致谢
